@@ -1,64 +1,18 @@
 
 import Link from "next/link";
-
-const products = [
-  {
-    id: 1,
-    name: "Wireless Headphones",
-    category: "Electronics",
-    price: 2499,
-    oldPrice: 3999,
-    rating: "4.8",
-    image:
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
-    badge: "BESTSELLER",
-  },
-  {
-    id: 2,
-    name: "Classic Sneakers",
-    category: "Fashion",
-    price: 1899,
-    oldPrice: 2799,
-    rating: "4.6",
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
-    badge: "TRENDING",
-  },
-  {
-    id: 3,
-    name: "Modern Table Lamp",
-    category: "Home & Living",
-    price: 1299,
-    oldPrice: 1899,
-    rating: "4.7",
-    image:
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
-    badge: "POPULAR",
-  },
-  {
-    id: 4,
-    name: "Everyday Backpack",
-    category: "Accessories",
-    price: 1599,
-    oldPrice: 2299,
-    rating: "4.5",
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80",
-    badge: "GREAT DEAL",
-  },
-];
+import { Suspense } from "react";
+import FeaturedProducts from "./FeaturedProducts";
 
 const categories = [
-  { icon: "🎧", name: "Electronics", description: "Tech for everyday life", color: "home-purple" },
-  { icon: "👟", name: "Fashion", description: "Find your own style", color: "home-pink" },
-  { icon: "🏡", name: "Home & Living", description: "Make it feel like home", color: "home-blue" },
-  { icon: "✨", name: "Beauty", description: "Your daily essentials", color: "home-peach" },
+  { icon: "🎧", name: "Electronics", id: "electronics", description: "Phones, laptops and more", color: "home-purple" },
+  { icon: "✨", name: "Beauty", id: "beauty", description: "Your daily essentials", color: "home-pink" },
+  { icon: "👕", name: "Clothing", id: "clothing", description: "Find your own style", color: "home-blue" },
+  { icon: "🍳", name: "Kitchen", id: "kitchen", description: "Make cooking a joy", color: "home-peach" },
 ];
 
 export default function HomePage() {
   return (
     <main className="shop-home">
-      {/* Hero section */}
       <section className="shop-hero">
         <div className="shop-hero-content">
           <span className="shop-eyebrow">
@@ -114,7 +68,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Shopping benefits */}
       <section className="shop-benefits">
         <div><span>✦</span><p><strong>Curated finds</strong><small>Everyday favorites</small></p></div>
         <div><span>♡</span><p><strong>Fresh styles</strong><small>Something for everyone</small></p></div>
@@ -122,7 +75,6 @@ export default function HomePage() {
         <div><span>↗</span><p><strong>Great inspiration</strong><small>Find your next favorite</small></p></div>
       </section>
 
-      {/* Categories */}
       <section className="shop-section" id="categories">
         <div className="shop-section-heading">
           <div>
@@ -138,7 +90,7 @@ export default function HomePage() {
         <div className="shop-category-grid">
           {categories.map((category) => (
             <Link
-              href="/products"
+              href={`/products?category=${category.id}`}
               className={`shop-category-card ${category.color}`}
               key={category.name}
             >
@@ -153,7 +105,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured products */}
       <section className="shop-section" id="featured">
         <div className="shop-section-heading">
           <div>
@@ -166,45 +117,12 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="shop-product-grid">
-          {products.map((product) => (
-            <article className="shop-product-card" key={product.id}>
-              <div className="shop-product-image">
-                <span className="shop-product-badge">{product.badge}</span>
-                <img src={product.image} alt={product.name} loading="lazy" />
-                <button
-                  type="button"
-                  className="shop-heart"
-                  aria-label={`Add ${product.name} to wishlist`}
-                >
-                  ♡
-                </button>
-              </div>
-
-              <div className="shop-product-info">
-                <span className="shop-product-category">{product.category}</span>
-                <h3>{product.name}</h3>
-
-                <div className="shop-rating">
-                  <span>★</span> {product.rating}
-                  <small> · Customer rating</small>
-                </div>
-
-                <div className="shop-price">
-                  <strong>₹{product.price.toLocaleString("en-IN")}</strong>
-                  <del>₹{product.oldPrice.toLocaleString("en-IN")}</del>
-                </div>
-
-                <button type="button" className="shop-add-btn">
-                  + Add to cart
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+        {/* Data is fetched on the server; the rest of the page shows right away */}
+        <Suspense fallback={<p>Loading featured products…</p>}>
+          <FeaturedProducts />
+        </Suspense>
       </section>
 
-      {/* Promotional banner */}
       <section className="shop-promo">
         <div>
           <span>YOUR NEXT GREAT FIND AWAITS</span>
@@ -220,7 +138,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trending */}
       <section className="shop-section shop-last-section">
         <div className="shop-section-heading">
           <div>

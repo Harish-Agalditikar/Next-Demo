@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import HeaderActions from "./HeaderActions";
 
 export default function Header() {
   return (
@@ -18,7 +19,7 @@ export default function Header() {
       <nav className="nav-links">
         <Link href="/">Home</Link>
         <Link href="/products">Products</Link>
-        <Link href="/cart">Cart</Link>
+        <HeaderActions />
       </nav>
     </header>
   );
